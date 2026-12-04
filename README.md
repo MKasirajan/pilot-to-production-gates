@@ -1,1 +1,29 @@
 # pilot-to-production-gates
+
+**Status: work in progress — first release (v0.1.0) planned for 19 Dec 2026.**
+
+Most AI pilots do not fail on the model. They stall at the gates between a demo and a service someone owns.
+
+This repo turns the six gates I use into a small assessment tool:
+
+1. **Owner and outcome** — a named business owner and the number they are accountable for.
+2. **Evaluation** — an agreed test set and a pass bar, run before every release.
+3. **Cost per resolved case** — the unit cost, measured, and a target (see [`cost-per-resolved-case`](https://github.com/MKasirajan/cost-per-resolved-case)).
+4. **Hand-off** — when and how the system passes a case to a person, and what that person sees.
+5. **Controls** — data handling, guardrails, audit trail, approvals.
+6. **Running it** — monitoring, on-call, incident and rollback path.
+
+## What it will do (v0.1.0)
+
+- Gate definitions as plain YAML: questions, evidence expected, and what "pass" looks like.
+- A scoring engine that marks each gate pass / partial / missing based on the evidence supplied.
+- A CLI (`gates assess my-pilot.yaml`) that prints a one-page readiness report for a steering meeting.
+- Two fictional example pilots, one ready and one not, to show the difference.
+
+## Plan
+
+The day-by-day build plan is in [ROADMAP.md](ROADMAP.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
