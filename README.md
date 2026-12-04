@@ -1,6 +1,6 @@
 # pilot-to-production-gates
 
-**Status: work in progress — first release (v0.1.0) planned for 19 Dec 2026.**
+**Status: work in progress — first release (v0.1.0) planned for 17 Dec 2026.**
 
 Most AI pilots do not fail on the model. They stall at the gates between a demo and a service someone owns.
 
