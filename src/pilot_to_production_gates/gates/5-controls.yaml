@@ -1,0 +1,26 @@
+id: controls
+name: Controls
+summary: >-
+  Data handling, guardrails, audit trail and approvals in place and signed off
+  by the people who answer for them.
+questions:
+  - id: data
+    text: What personal or sensitive data does the system see, store or send out, and where?
+  - id: guardrails
+    text: What stops the system giving an answer it must not give, and how was that tested?
+  - id: audit
+    text: Can you show, for any past case, what the system was given, what it said and why?
+  - id: approvals
+    text: Which risk, privacy or compliance approvals are needed, and which are in hand?
+evidence:
+  - id: data-flow
+    description: A data-flow record showing what data goes where, and how long it is kept.
+  - id: guardrail-tests
+    description: Test results for the guardrails, including cases designed to break them.
+  - id: audit-trail
+    description: A retrievable record of inputs, outputs and decisions for a sample case.
+  - id: approvals-signed
+    description: Signed approvals from each function that must agree before launch.
+pass_rule:
+  required: [data-flow, guardrail-tests, audit-trail, approvals-signed]
+  partial_at_least: 2

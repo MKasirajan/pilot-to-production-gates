@@ -1,0 +1,28 @@
+id: evaluation
+name: Evaluation
+summary: >-
+  An agreed test set and a pass bar, run before every release, so that "it got
+  better" is a measurement rather than an impression.
+questions:
+  - id: test-set
+    text: What cases make up the test set, and who agreed they are representative?
+  - id: pass-bar
+    text: What score must a release reach before it ships, and who set that bar?
+  - id: when-run
+    text: When does the evaluation run, and what stops a release that fails it?
+  - id: drift
+    text: How will you notice when live cases stop looking like the test set?
+evidence:
+  - id: versioned-test-set
+    description: The test set, versioned, with its date and how cases were chosen.
+  - id: pass-bar-agreed
+    description: The pass bar in writing, agreed by the owner.
+  - id: latest-results
+    description: Results of the most recent run against the pass bar.
+  - id: release-check
+    description: The release step that runs the evaluation and blocks on failure.
+  - id: live-sample-review
+    description: A regular review of a sample of live cases against the test set.
+pass_rule:
+  required: [versioned-test-set, pass-bar-agreed, latest-results, release-check]
+  partial_at_least: 2

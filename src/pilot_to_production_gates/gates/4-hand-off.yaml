@@ -1,0 +1,30 @@
+id: hand-off
+name: Hand-off
+summary: >-
+  When and how the system passes a case to a person, and what that person sees
+  when it arrives.
+questions:
+  - id: trigger
+    text: What makes the system pass a case to a person?
+  - id: receiver
+    text: Who receives it, in which queue, and within what time?
+  - id: context
+    text: What does that person see when the case arrives, and do they have to ask the customer again?
+  - id: capacity
+    text: How many hand-offs a week can the receiving team take, and what is the forecast?
+  - id: feedback
+    text: How does what the person did flow back to improve the system?
+evidence:
+  - id: handoff-rules
+    description: Written hand-off rules, including the thresholds that trigger them.
+  - id: receiving-team-agreement
+    description: The receiving team's agreement to the queue, volume and response time.
+  - id: handoff-screen
+    description: A screenshot or walkthrough of what the receiver sees for a handed-off case.
+  - id: handoff-volume
+    description: Measured hand-off rate from the pilot against the team's capacity.
+  - id: feedback-loop
+    description: The record of how handled cases feed back into the test set or rules.
+pass_rule:
+  required: [handoff-rules, receiving-team-agreement, handoff-screen]
+  partial_at_least: 2

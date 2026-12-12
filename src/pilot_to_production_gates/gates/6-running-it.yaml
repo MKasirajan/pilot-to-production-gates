@@ -1,0 +1,26 @@
+id: running-it
+name: Running it
+summary: >-
+  Monitoring, on-call, an incident process and a rollback path, so the service
+  can be run by people who did not build it.
+questions:
+  - id: monitoring
+    text: Which signals are watched (errors, latency, cost, quality), and who sees the alerts?
+  - id: on-call
+    text: Who is on call, and can they act without the people who built it?
+  - id: incident
+    text: What happens in the first hour when the system gives bad answers at scale?
+  - id: rollback
+    text: How do you switch it off or roll back, how long does that take, and when was it last tried?
+evidence:
+  - id: dashboard-and-alerts
+    description: A live dashboard and alert rules covering errors, latency, cost and quality.
+  - id: on-call-rota
+    description: A named on-call rota with a runbook they have used.
+  - id: incident-runbook
+    description: The incident process, including who can switch the system off.
+  - id: rollback-tested
+    description: A record of a rollback or switch-off rehearsal and how long it took.
+pass_rule:
+  required: [dashboard-and-alerts, on-call-rota, incident-runbook, rollback-tested]
+  partial_at_least: 2
