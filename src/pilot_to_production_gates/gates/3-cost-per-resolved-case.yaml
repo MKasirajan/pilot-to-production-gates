@@ -1,0 +1,26 @@
+id: cost-per-resolved-case
+name: Cost per resolved case
+summary: >-
+  The full cost of each case the service actually resolves, model calls and
+  staff time together, measured and held against a target.
+questions:
+  - id: definition
+    text: What counts as resolved, and is a reopened case excluded?
+  - id: cost-today
+    text: What does one resolved case cost today, including staff time on cases passed to a person?
+  - id: target
+    text: What cost per resolved case would make the service worth running, and compared to what?
+  - id: largest-leak
+    text: Where does most of the cost go that does not end in a resolved case?
+evidence:
+  - id: resolved-definition
+    description: The written definition of a resolved case, agreed by the owner.
+  - id: measured-cost
+    description: Cost per resolved case measured over a real period of pilot traffic.
+  - id: cost-target
+    description: The target cost per resolved case and the current way it is handled for comparison.
+  - id: cost-breakdown
+    description: A breakdown of where the cost goes (retries, tool calls, review time, reopened cases).
+pass_rule:
+  required: [resolved-definition, measured-cost, cost-target]
+  partial_at_least: 1

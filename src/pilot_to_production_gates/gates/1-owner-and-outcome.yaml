@@ -1,0 +1,26 @@
+id: owner-and-outcome
+name: Owner and outcome
+summary: >-
+  A named business owner who will run the service after the pilot team moves on,
+  and the number they are accountable for moving.
+questions:
+  - id: owner
+    text: Who owns this service once it is live, by name, and have they agreed to it?
+  - id: outcome
+    text: Which business number should this change, and what is it today?
+  - id: target
+    text: What value of that number, by when, makes the service worth keeping?
+  - id: stop-rule
+    text: What result would make the owner switch it off?
+evidence:
+  - id: owner-sign-off
+    description: The owner's written agreement to own the service and its budget.
+  - id: baseline
+    description: The outcome number measured before the pilot, with how it was measured.
+  - id: target-and-date
+    description: The agreed target value and the date it is judged on.
+  - id: stop-criteria
+    description: Written conditions under which the service is paused or retired.
+pass_rule:
+  required: [owner-sign-off, baseline, target-and-date]
+  partial_at_least: 1
