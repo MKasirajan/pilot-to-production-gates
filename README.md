@@ -17,8 +17,8 @@ This repo turns the six gates I use into a small assessment tool:
 
 - Gate definitions as plain YAML: questions, evidence expected, and what "pass" looks like. The six standard gates are in [`src/pilot_to_production_gates/gates/`](src/pilot_to_production_gates/gates/); copy and edit them to make your own set.
 - A scoring engine that marks each gate pass / partial / missing based on the evidence supplied.
-- A CLI (`gates assess my-pilot.yaml`) that prints a one-page readiness report for a steering meeting.
-- Two fictional example pilots, one ready and one not, to show the difference.
+- A CLI: `gates template` writes a blank answers file, `gates assess my-pilot.yaml` shows the verdict in the terminal, and `gates report my-pilot.yaml -o report.md` writes a one-page markdown report for a steering meeting.
+- Two fictional example pilots in [`examples/`](examples/), one ready and one stalled, to show the difference.
 
 ## Plan
 

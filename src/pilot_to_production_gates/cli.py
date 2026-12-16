@@ -1,4 +1,4 @@
-"""Command line: ``gates template`` then ``gates assess pilot.yaml``.
+"""Command line: ``gates template``, then ``gates assess`` or ``gates report``.
 
 Exit codes: 0 when the command ran, whatever the verdict; 1 when a file could
 not be read, written or understood; 2 when the command itself was mistyped.
@@ -16,6 +16,7 @@ import typer
 from pilot_to_production_gates import __version__
 from pilot_to_production_gates.answers import load_answers, render_template
 from pilot_to_production_gates.loader import default_gates, load_gates
+from pilot_to_production_gates.report import render_report
 from pilot_to_production_gates.schema import Gate
 from pilot_to_production_gates.scoring import Assessment, GateResult
 from pilot_to_production_gates.scoring import assess as assess_pilot
@@ -27,6 +28,8 @@ app = typer.Typer(
     add_completion=False,
     pretty_exceptions_enable=False,
 )
+
+AnswersArgument = Annotated[Path, typer.Argument(help="The pilot's filled-in answers file (YAML).")]
 
 GatesOption = Annotated[
     Path | None,
@@ -65,6 +68,10 @@ def _pick_gates(directory: Path | None) -> tuple[Gate, ...]:
     return default_gates() if directory is None else load_gates(directory)
 
 
+def _assess_file(answers: Path, gates: Path | None) -> Assessment:
+    return assess_pilot(load_answers(answers), _pick_gates(gates))
+
+
 def _result_lines(result: GateResult) -> Iterator[str]:
     yield f"  {result.status.value.upper():<8} {result.gate.name}"
     descriptions = {item.id: item.description for item in result.gate.evidence}
@@ -92,15 +99,37 @@ def summary(assessment: Assessment) -> str:
 
 @app.command()
 def assess(
-    answers: Annotated[Path, typer.Argument(help="The pilot's filled-in answers file (YAML).")],
+    answers: AnswersArgument,
     gates: GatesOption = None,
 ) -> None:
     """Score a pilot's answers and show which gates block production."""
     try:
-        result = assess_pilot(load_answers(answers), _pick_gates(gates))
+        result = _assess_file(answers, gates)
     except (OSError, ValueError) as error:
         _fail(error)
     typer.echo(summary(result))
+
+
+@app.command()
+def report(
+    answers: AnswersArgument,
+    gates: GatesOption = None,
+    output: Annotated[
+        Path | None,
+        typer.Option("--output", "-o", help="Write the report to this file instead of printing."),
+    ] = None,
+) -> None:
+    """Write a one-page markdown report for a steering meeting."""
+    try:
+        text = render_report(_assess_file(answers, gates))
+        if output is not None:
+            # An old report may be replaced, but never the answers it was made from.
+            if output.exists() and output.samefile(answers):
+                _fail(f"{output} is the answers file; choose another name for the report")
+            output.write_text(text, encoding="utf-8")
+    except (OSError, ValueError) as error:
+        _fail(error)
+    typer.echo(text if output is None else f"Wrote {output}.", nl=output is not None)
 
 
 @app.command()

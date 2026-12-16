@@ -1,0 +1,82 @@
+# Fictional example: a pilot that works well but is stalled at hand-off and controls.
+# The organisation, people, numbers and file names are all invented.
+
+pilot: Tenant repairs assistant
+owner: Daniel Okoro, Director of Property Services
+assessed_on: 2026-12-01
+
+gates:
+  owner-and-outcome:
+    answers:
+      owner: Daniel Okoro, agreed at the October steering meeting.
+      outcome: Days from a tenant reporting a repair to a booked visit. It was 5 before the pilot.
+      target: 2 days by 30 June 2027.
+      stop-rule:
+    evidence:
+      owner-sign-off: minutes of the October steering meeting, item 4
+      baseline: docs/baseline-july.md
+      target-and-date: docs/target.md
+      stop-criteria:
+
+  evaluation:
+    answers:
+      test-set: 200 past repair requests with tenant details removed, chosen with the repairs desk.
+      pass-bar: 85% booked to the right trade, and every gas or water emergency recognised.
+      when-run: Before each release. The release checklist stops if the score is below the bar.
+      drift:
+    evidence:
+      versioned-test-set: tests/repairs-v2, 9 October
+      pass-bar-agreed: docs/pass-bar.md
+      latest-results: "reports/evaluation-17-november.md (88%, all emergencies recognised)"
+      release-check: docs/release-checklist.md, step 2
+      live-sample-review:
+
+  cost-per-resolved-case:
+    answers:
+      definition: Visit booked and the request not reopened within 14 days.
+      cost-today: $1.40. That is $48 of model calls and $750 of staff time over 570 resolved cases.
+      target: Under $2.00, against $5.00 when the repairs desk takes every request.
+      largest-leak: Staff time on the requests the assistant could not finish.
+    evidence:
+      resolved-definition: docs/resolved-case.md
+      measured-cost: reports/cost-pilot.md, 600 cases over six weeks
+      cost-target: docs/target.md, section 2
+      cost-breakdown:
+
+  hand-off:
+    answers:
+      trigger: The assistant says it cannot help and gives the office phone number.
+      receiver: Not agreed. The repairs desk and the contact centre each expect the other to take it.
+      context: Nothing. The tenant has to explain the problem again.
+      capacity: The pilot passed on 25 requests a week. Nobody has said how many they can take.
+      feedback:
+    evidence:
+      handoff-rules:
+      receiving-team-agreement:
+      handoff-screen:
+      handoff-volume: reports/cost-pilot.md, table 3
+      feedback-loop:
+
+  controls:
+    answers:
+      data: Name, address, phone number and photos of the home. Retention is set to one year.
+      guardrails: It cannot give gas or electrical advice. Tested with 40 trick questions.
+      audit: Not for every case. Messages are kept, but not the reason a trade was chosen.
+      approvals: Privacy and health and safety. Neither has been asked yet.
+    evidence:
+      data-flow: docs/data-flow.md
+      guardrail-tests: reports/guardrail-tests.md
+      audit-trail:
+      approvals-signed:
+
+  running-it:
+    answers:
+      monitoring: Errors, response time, daily cost and wrong-trade bookings.
+      on-call: The IT service desk, using the runbook they tried in November.
+      incident: Switch off and show the phone number, then call back every tenant affected that day.
+      rollback: One setting, ten minutes, last tried on 12 November.
+    evidence:
+      dashboard-and-alerts: service dashboard, "Repairs" page
+      on-call-rota: docs/on-call.md
+      incident-runbook: docs/incidents.md
+      rollback-tested: reports/switch-off-rehearsal.md
