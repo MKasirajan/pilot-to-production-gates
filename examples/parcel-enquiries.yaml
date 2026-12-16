@@ -1,0 +1,82 @@
+# Fictional example: a pilot that is ready for production.
+# The company, people, numbers and file names are all invented.
+
+pilot: Parcel enquiry assistant
+owner: Asha Menon, Head of Customer Service
+assessed_on: 2026-12-01
+
+gates:
+  owner-and-outcome:
+    answers:
+      owner: Asha Menon. She agreed in writing on 3 November and holds the budget from January.
+      outcome: Share of "where is my parcel" enquiries closed the same day. It was 62% before the pilot.
+      target: 80% by 31 March 2027.
+      stop-rule: Two weeks in a row below 62%, or more than 10% of cases reopened.
+    evidence:
+      owner-sign-off: docs/owner-agreement.pdf
+      baseline: docs/baseline-september.md
+      target-and-date: docs/target.md
+      stop-criteria: docs/target.md, section 3
+
+  evaluation:
+    answers:
+      test-set: 300 past enquiries with names and addresses replaced, chosen with two team leads.
+      pass-bar: 90% correct overall and no wrong delivery promises. Asha set the bar.
+      when-run: On every change to the prompt, model or tools. A failing run blocks the release.
+      drift: Team leads review 50 live cases a week and add new kinds of enquiry to the test set.
+    evidence:
+      versioned-test-set: tests/enquiries-v4, 12 November
+      pass-bar-agreed: docs/pass-bar.md
+      latest-results: "reports/evaluation-28-november.md (93%, no wrong promises)"
+      release-check: release pipeline, step 4
+      live-sample-review: docs/weekly-review.md
+
+  cost-per-resolved-case:
+    answers:
+      definition: Closed and not reopened within 14 days, whoever closed it.
+      cost-today: $0.68. That is $100 of model calls and $1,200 of staff time over 1,920 resolved cases.
+      target: Under $1.00, against $4.00 when a person handles every enquiry.
+      largest-leak: Staff time on the 300 cases passed to a person, 92% of the cost.
+    evidence:
+      resolved-definition: docs/resolved-case.md
+      measured-cost: reports/cost-november.md, 2,000 cases over four weeks
+      cost-target: docs/target.md, section 2
+      cost-breakdown: reports/cost-november.md, table 2
+
+  hand-off:
+    answers:
+      trigger: A damaged or lost parcel, a complaint, two failed lookups, or the customer asking.
+      receiver: The second-line enquiries queue, picked up within 30 minutes in opening hours.
+      context: The conversation, the tracking history and the reason for the hand-off on one screen.
+      capacity: The team can take 120 a week. The pilot sent 75 a week.
+      feedback: Each handled case gets a reason code. The weekly review turns them into test cases.
+    evidence:
+      handoff-rules: docs/hand-off-rules.md
+      receiving-team-agreement: docs/second-line-agreement.pdf
+      handoff-screen: docs/hand-off-screen.png
+      handoff-volume: reports/hand-offs-november.md
+      feedback-loop: docs/weekly-review.md, section 2
+
+  controls:
+    answers:
+      data: Name, address and parcel number. Kept for 90 days in the enquiries system only.
+      guardrails: It cannot promise a delivery time or a refund. Tested with 60 trick questions.
+      audit: Yes. Every case keeps its messages, lookups and prompt version.
+      approvals: Privacy and information security, both signed.
+    evidence:
+      data-flow: docs/data-flow.md
+      guardrail-tests: reports/guardrail-tests.md
+      audit-trail: docs/sample-case-trail.md
+      approvals-signed: docs/approvals.pdf
+
+  running-it:
+    answers:
+      monitoring: Errors, response time, daily cost and reopened cases. Alerts go to the on-call rota.
+      on-call: The service desk. They ran two practice incidents without the pilot team.
+      incident: Switch off, send all enquiries to the second-line queue, then review the cases affected.
+      rollback: One setting, four minutes, last tried on 20 November.
+    evidence:
+      dashboard-and-alerts: service dashboard, "Parcel enquiries" page
+      on-call-rota: docs/on-call.md
+      incident-runbook: docs/incidents.md
+      rollback-tested: reports/switch-off-rehearsal.md
