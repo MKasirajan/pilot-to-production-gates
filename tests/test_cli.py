@@ -115,6 +115,53 @@ def test_assess_with_custom_gates() -> None:
     assert "Passed (1 of 1 gates)" in result.stdout
 
 
+# gates report
+
+
+def test_report_prints_markdown() -> None:
+    result = runner.invoke(app, ["report", str(write_answers())])
+    assert result.exit_code == 0
+    assert result.stdout.startswith("# Readiness report: Returns assistant\n")
+    assert not result.stdout.endswith("\n\n")
+
+
+def test_report_to_a_file_matches_what_it_prints() -> None:
+    answers = str(write_answers(skip=("baseline",)))
+    printed = runner.invoke(app, ["report", answers])
+    output = Path("report.md")
+    output.write_text("last month's report", encoding="utf-8")
+
+    written = runner.invoke(app, ["report", answers, "-o", str(output)])
+    assert written.exit_code == 0
+    assert written.stdout == "Wrote report.md.\n"
+    assert output.read_text(encoding="utf-8") == printed.stdout
+
+
+def test_report_never_overwrites_the_answers() -> None:
+    path = write_answers()
+    before = path.read_text(encoding="utf-8")
+    result = runner.invoke(app, ["report", str(path), "-o", f"./{path}"])
+    assert result.exit_code == 1
+    assert "is the answers file" in result.stderr
+    assert path.read_text(encoding="utf-8") == before
+
+
+def test_report_with_custom_gates() -> None:
+    directory = write_custom_gate()
+    answers = Path("pilot.yaml")
+    answers.write_text("pilot: P\nassessed_on: 2026-01-05\n", encoding="utf-8")
+    result = runner.invoke(app, ["report", str(answers), "--gates", str(directory)])
+    assert result.exit_code == 0
+    assert "### Legal: MISSING" in result.stdout
+
+
+def test_report_reports_a_missing_file() -> None:
+    result = runner.invoke(app, ["report", "nowhere.yaml", "-o", "report.md"])
+    assert result.exit_code == 1
+    assert "nowhere.yaml" in result.stderr
+    assert not Path("report.md").exists()
+
+
 # gates template
 
 
