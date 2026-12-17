@@ -1,6 +1,6 @@
 [project]
 name = "pilot-to-production-gates"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Check whether an AI pilot is ready for production against six gates, and see which ones block it."
 readme = "README.md"
 license = "MIT"
